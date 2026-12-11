@@ -35,6 +35,8 @@ make_purchase_operation_response = httpx.post(
     json=make_purchase_operation_payload
 )
 make_purchase_operation_response_data = make_purchase_operation_response.json()
+
+#Получение ID покупки
 purchase_operation_id = make_purchase_operation_response_data["operation"]["id"]
 
 #Получение чека
@@ -43,6 +45,6 @@ get_operation_receipt_response = httpx.get(
 )
 get_purchase_operation_response_data = get_operation_receipt_response.json()
 
-#Выводим чек в консоль
+#Вывод чека и статус-кода в консоль
 print(f"Get purchase operation response: {get_purchase_operation_response_data}")
 print(f"Status Code: {get_operation_receipt_response.status_code}")
