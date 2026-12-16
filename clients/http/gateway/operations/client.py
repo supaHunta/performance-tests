@@ -6,10 +6,9 @@ from clients.http.client import HTTPClient
 from clients.http.gateway.client import build_gateway_http_client
 
 
-
 class OperationDict(TypedDict):
     """
-    Описание структуры объекта операции
+    Описание структуры операции.
     """
     id: str
     type: str
@@ -21,70 +20,28 @@ class OperationDict(TypedDict):
     accountId: str
 
 
-class FeeOperationDict(OperationDict):
-    """
-    Описание структуры объекта операции комиссии
-    """
-    pass
-
-
-class TopUpOperationDict(OperationDict):
-    """
-    Описание структуры объекта операции пополнения
-    """
-    pass
-
-
-class CashbackOperationDict(OperationDict):
-    """
-    Описание структуры объекта операции кэшбэка
-    """
-    pass
-
-
-class TransferOperationDict(OperationDict):
-    """
-    Описание структуры объекта операции перевода
-    """
-    pass
-
-
-class PurchaseOperationDict(OperationDict):
-    """
-    Описание структуры объекта операции покупки
-    """
-    pass
-
-
-class BillPaymentOperationDict(OperationDict):
-    """
-    Описание структуры объекта операции оплаты по счёту
-    """
-    pass
-
-
-class CashWithdrawalOperationDict(OperationDict):
-    """
-    Описание структуры объекта операции снятия наличных
-    """
-    pass
-
-
 class OperationReceiptDict(TypedDict):
     """
-    Описание структуры чека операции
+    Описание структуры чека по операции.
     """
     url: str
     document: str
 
 
-class OperationSummaryDict(TypedDict):
+class OperationsSummaryDict(TypedDict):
     """
-    Описание структуры статистики по операциям счёта
+    Описание структуры статистики по операциям.
     """
     spentAmount: float
     receivedAmount: float
     cashbackAmount: float
+
+
+class GetOperationResponseDict(TypedDict):
+    """
+    Описание структуры ответа получения операции.
+    """
+    operation: OperationDict
 
 
 class GetOperationsQueryDict(TypedDict):
@@ -96,16 +53,9 @@ class GetOperationsQueryDict(TypedDict):
 
 class GetOperationsResponseDict(TypedDict):
     """
-    Структура ответа на запрос списка операций
+    Описание структуры ответа получения списка операций.
     """
     operations: list[OperationDict]
-
-
-class GetOperationResponseDict(TypedDict):
-    """
-    Структура ответа на запрос получения информации об операции
-    """
-    operation: OperationDict
 
 
 class GetOperationsSummaryQueryDict(TypedDict):
@@ -114,18 +64,20 @@ class GetOperationsSummaryQueryDict(TypedDict):
     """
     accountId: str
 
+
 class GetOperationsSummaryResponseDict(TypedDict):
     """
-    Структура ответа на запрос получения статистики по операциям счёта
+    Описание структуры ответа получения статистики по операциям.
     """
-    summary: OperationSummaryDict
+    summary: OperationsSummaryDict
 
 
 class GetOperationReceiptResponseDict(TypedDict):
     """
-    Структура ответа на запрос получения чека операции
+    Описание структуры ответа получения чека по операции.
     """
     receipt: OperationReceiptDict
+
 
 class MakeOperationRequestDict(TypedDict):
     """
@@ -136,17 +88,19 @@ class MakeOperationRequestDict(TypedDict):
     cardId: str
     accountId: str
 
+
 class MakeFeeOperationRequestDict(MakeOperationRequestDict):
     """
     Структура запроса для создания операции комиссии.
     """
     pass
 
+
 class MakeFeeOperationResponseDict(TypedDict):
     """
-    Структура ответа на запрос создания операции комиссии
+    Описание структуры ответа на создание операции комиссии.
     """
-    operation: FeeOperationDict
+    operation: OperationDict
 
 
 class MakeTopUpOperationRequestDict(MakeOperationRequestDict):
@@ -155,11 +109,12 @@ class MakeTopUpOperationRequestDict(MakeOperationRequestDict):
     """
     pass
 
+
 class MakeTopUpOperationResponseDict(TypedDict):
     """
-    Структура ответа на запрос создания операции пополнения
+    Описание структуры ответа на создание операции пополнения.
     """
-    operation: TopUpOperationDict
+    operation: OperationDict
 
 
 class MakeCashbackOperationRequestDict(MakeOperationRequestDict):
@@ -168,11 +123,12 @@ class MakeCashbackOperationRequestDict(MakeOperationRequestDict):
     """
     pass
 
+
 class MakeCashbackOperationResponseDict(TypedDict):
     """
-    Структура ответа на запрос создания операции кэшбэка
+    Описание структуры ответа на создание операции кэшбэка.
     """
-    operation: CashbackOperationDict
+    operation: OperationDict
 
 
 class MakeTransferOperationRequestDict(MakeOperationRequestDict):
@@ -181,11 +137,12 @@ class MakeTransferOperationRequestDict(MakeOperationRequestDict):
     """
     pass
 
+
 class MakeTransferOperationResponseDict(TypedDict):
     """
-    Структура ответа на запрос создания операции перевода
+    Описание структуры ответа на создание операции перевода.
     """
-    operation: TransferOperationDict
+    operation: OperationDict
 
 
 class MakePurchaseOperationRequestDict(MakeOperationRequestDict):
@@ -197,11 +154,12 @@ class MakePurchaseOperationRequestDict(MakeOperationRequestDict):
     """
     category: str
 
+
 class MakePurchaseOperationResponseDict(TypedDict):
     """
-    Структура ответа на запрос создания операции покупки
+    Описание структуры ответа на создание операции покупки.
     """
-    operation: PurchaseOperationDict
+    operation: OperationDict
 
 
 class MakeBillPaymentOperationRequestDict(MakeOperationRequestDict):
@@ -210,11 +168,13 @@ class MakeBillPaymentOperationRequestDict(MakeOperationRequestDict):
     """
     pass
 
+
 class MakeBillPaymentOperationResponseDict(TypedDict):
     """
-    Структура ответа на запрос создания операции оплаты по счёту
+    Описание структуры ответа на создание операции оплаты по счёту.
     """
-    operation: BillPaymentOperationDict
+    operation: OperationDict
+
 
 class MakeCashWithdrawalOperationRequestDict(MakeOperationRequestDict):
     """
@@ -222,11 +182,12 @@ class MakeCashWithdrawalOperationRequestDict(MakeOperationRequestDict):
     """
     pass
 
+
 class MakeCashWithdrawalOperationResponseDict(TypedDict):
     """
-    Структура ответа на запрос снятия средств
+    Описание структуры ответа на создание операции снятия наличных.
     """
-    operation: CashWithdrawalOperationDict
+    operation: OperationDict
 
 
 class OperationsGatewayHTTPClient(HTTPClient):
@@ -252,7 +213,7 @@ class OperationsGatewayHTTPClient(HTTPClient):
         """
         return self.get(f"/api/v1/operations/operation-receipt/{operation_id}")
 
-    def get_operations_api(self, query: GetOperationsQueryDict) -> Response: ###Done
+    def get_operations_api(self, query: GetOperationsQueryDict) -> Response:
         """
         Получает список операций по счёту.
 
@@ -333,20 +294,22 @@ class OperationsGatewayHTTPClient(HTTPClient):
         """
         return self.post("/api/v1/operations/make-cash-withdrawal-operation", json=request)
 
-    def get_operations(self, query: GetOperationsQueryDict) -> GetOperationsResponseDict:
-        response = self.get_operations_api(query=query)
-        return response.json()
-
     def get_operation(self, operation_id: str) -> GetOperationResponseDict:
-        response = self.get_operation_api(operation_id=operation_id)
+        response = self.get_operation_api(operation_id)
         return response.json()
 
     def get_operation_receipt(self, operation_id: str) -> GetOperationReceiptResponseDict:
-        response = self.get_operation_receipt_api(operation_id=operation_id)
+        response = self.get_operation_receipt_api(operation_id)
         return response.json()
 
-    def get_operations_summary(self, query: GetOperationsSummaryQueryDict) -> GetOperationsSummaryResponseDict:
-        response = self.get_operations_summary_api(query=query)
+    def get_operations(self, account_id: str) -> GetOperationsResponseDict:
+        query = GetOperationsQueryDict(accountId=account_id)
+        response = self.get_operations_api(query)
+        return response.json()
+
+    def get_operations_summary(self, account_id: str) -> GetOperationsSummaryResponseDict:
+        query = GetOperationsSummaryQueryDict(accountId=account_id)
+        response = self.get_operations_summary_api(query)
         return response.json()
 
     def make_fee_operation(self, card_id: str, account_id: str) -> MakeFeeOperationResponseDict:
@@ -356,37 +319,37 @@ class OperationsGatewayHTTPClient(HTTPClient):
             cardId=card_id,
             accountId=account_id
         )
-        response = self.make_fee_operation_api(request=request)
+        response = self.make_fee_operation_api(request)
         return response.json()
 
     def make_top_up_operation(self, card_id: str, account_id: str) -> MakeTopUpOperationResponseDict:
         request = MakeTopUpOperationRequestDict(
             status="COMPLETED",
-            amount=55.77,
+            amount=1500.11,
             cardId=card_id,
             accountId=account_id
         )
-        response = self.make_top_up_operation_api(request=request)
+        response = self.make_top_up_operation_api(request)
         return response.json()
 
     def make_cashback_operation(self, card_id: str, account_id: str) -> MakeCashbackOperationResponseDict:
         request = MakeCashbackOperationRequestDict(
             status="COMPLETED",
-            amount=55.77,
+            amount=1500.11,
             cardId=card_id,
             accountId=account_id
         )
-        response = self.make_cashback_operation_api(request=request)
+        response = self.make_cashback_operation_api(request)
         return response.json()
 
     def make_transfer_operation(self, card_id: str, account_id: str) -> MakeTransferOperationResponseDict:
         request = MakeTransferOperationRequestDict(
             status="COMPLETED",
-            amount=55.77,
+            amount=15.11,
             cardId=card_id,
             accountId=account_id
         )
-        response = self.make_transfer_operation_api(request=request)
+        response = self.make_transfer_operation_api(request)
         return response.json()
 
     def make_purchase_operation(self, card_id: str, account_id: str) -> MakePurchaseOperationResponseDict:
@@ -394,9 +357,10 @@ class OperationsGatewayHTTPClient(HTTPClient):
             status="COMPLETED",
             amount=55.77,
             cardId=card_id,
+            category="taxi",
             accountId=account_id
         )
-        response = self.make_purchase_operation_api(request=request)
+        response = self.make_purchase_operation_api(request)
         return response.json()
 
     def make_bill_payment_operation(self, card_id: str, account_id: str) -> MakeBillPaymentOperationResponseDict:
@@ -406,7 +370,7 @@ class OperationsGatewayHTTPClient(HTTPClient):
             cardId=card_id,
             accountId=account_id
         )
-        response = self.make_bill_payment_operation_api(request=request)
+        response = self.make_bill_payment_operation_api(request)
         return response.json()
 
     def make_cash_withdrawal_operation(self, card_id: str, account_id: str) -> MakeCashWithdrawalOperationResponseDict:
@@ -416,9 +380,8 @@ class OperationsGatewayHTTPClient(HTTPClient):
             cardId=card_id,
             accountId=account_id
         )
-        response = self.make_cash_withdrawal_operation_api(request=request)
+        response = self.make_cash_withdrawal_operation_api(request)
         return response.json()
-
 
 
 def build_operations_gateway_http_client() -> OperationsGatewayHTTPClient:
