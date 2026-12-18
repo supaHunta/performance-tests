@@ -26,11 +26,11 @@ class CreateUserSchema(BaseModel):
 
     model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
 
-    email: EmailStr = Field(default=f"test{time.time()}@gmail.com")
-    last_name: str = Field(default="Smith")
-    middle_name: str = Field(default="Adam")
-    first_name: str = Field(default="John")
-    phone_number: str = Field(default="+79999999999")
+    email: EmailStr
+    last_name: str
+    middle_name: str
+    first_name: str
+    phone_number: str
 
 class CreateUserResponseSchema(BaseModel):
     """
