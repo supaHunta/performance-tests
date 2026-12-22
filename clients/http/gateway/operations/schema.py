@@ -1,5 +1,14 @@
-from pydantic import BaseModel
+from enum import StrEnum
 
+from pydantic import BaseModel, Field
+
+from tools.fakers import fake
+
+class OperationStatus(StrEnum):
+    FAILED = "FAILED"
+    COMPLETED = "COMPLETED"
+    IN_PROGRESS = "IN_PROGRESS"
+    UNSPECIFIED = "UNSPECIFIED"
 
 class OperationSchema(BaseModel):
     """
@@ -78,8 +87,8 @@ class MakeOperationRequestSchema(BaseModel):
     """
     Базовая структура тела запроса для создания финансовой операции.
     """
-    status: str
-    amount: float
+    status: OperationStatus = Field(default_factory=lambda: fake.enum(OperationStatus))
+    amount: float = Field(default_factory=lambda: fake.amount())
     cardId: str
     accountId: str
 
@@ -147,7 +156,7 @@ class MakePurchaseOperationRequestSchema(MakeOperationRequestSchema):
     Дополнительное поле:
     - category: категория покупки.
     """
-    category: str
+    category: str = Field(default_factory=lambda: fake.category())
 
 
 class MakePurchaseOperationResponseSchema(BaseModel):
